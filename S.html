@@ -1,0 +1,870 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lavanya Pamisetty | Software Engineer Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0a0f14;
+            --card-dark: #121a21;
+            --cyan-main: #00f2ff;
+            --cyan-glow: rgba(0, 242, 255, 0.3);
+            --text-white: #e2e8f0;
+            --text-dim: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { 
+            background-color: var(--bg-dark); 
+            color: var(--text-white); 
+            font-family: 'Space Grotesk', sans-serif;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(10, 15, 20, 0.9);
+            backdrop-filter: blur(12px);
+            padding: 1.2rem 10%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid var(--cyan-glow);
+            z-index: 1000;
+        }
+        .logo { font-size: 1.5rem; font-weight: 700; color: var(--cyan-main); text-transform: uppercase; letter-spacing: 2px; }
+        .nav-links a { color: var(--text-white); text-decoration: none; margin-left: 2rem; font-size: 0.9rem; transition: 0.3s; }
+        .nav-links a:hover { color: var(--cyan-main); text-shadow: 0 0 10px var(--cyan-main); }
+
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 10%;
+            background: radial-gradient(circle at 50% 50%, #0c2533 0%, #0a0f14 100%);
+        }
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); color: var(--cyan-main); margin-bottom: 0.5rem; text-shadow: 0 0 20px var(--cyan-glow); }
+        .hero h2 { font-size: 1.1rem; color: var(--text-dim); margin-bottom: 2rem; letter-spacing: 4px; text-transform: uppercase; }
+
+        section { padding: 80px 10%; }
+        .section-title { font-size: 2.2rem; margin-bottom: 2.5rem; color: var(--cyan-main); border-bottom: 2px solid var(--cyan-main); display: inline-block; }
+
+        /* About Section */
+        .about-card { background: var(--card-dark); padding: 40px; border-radius: 20px; border: 1px solid #1e293b; margin-bottom: 40px; }
+        .about-card p { font-size: 1.1rem; color: var(--text-dim); margin-bottom: 20px; text-align: justify; }
+        .highlight { color: var(--cyan-main); font-weight: 600; }
+
+        /* Grids */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 2rem; }
+        
+        /* Cards */
+        .card {
+            background: var(--card-dark);
+            border: 1px solid #1e293b;
+            padding: 2rem;
+            border-radius: 15px;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+        }
+        .card:hover { border-color: var(--cyan-main); transform: translateY(-10px); box-shadow: 0 10px 30px rgba(0, 242, 255, 0.1); }
+        
+        .card h3 { color: var(--cyan-main); margin-bottom: 1rem; }
+        .card p { color: var(--text-dim); font-size: 0.95rem; margin-bottom: 1.5rem; }
+        .tech-stack { font-size: 0.75rem; color: var(--cyan-main); font-weight: 600; margin-bottom: 1rem; text-transform: uppercase; }
+
+        /* Experience Bullet points */
+        .exp-list { margin-left: 20px; color: var(--text-dim); font-size: 0.95rem; }
+        .exp-list li { margin-bottom: 8px; }
+
+        /* Skills */
+        .skills-container { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+        .skill-tag { background: rgba(0, 242, 255, 0.1); color: var(--cyan-main); padding: 5px 12px; border-radius: 5px; font-size: 0.85rem; border: 1px solid var(--cyan-glow); }
+
+        /* Button Styling */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--cyan-main);
+            border: 1px solid var(--cyan-main);
+            padding: 0.6rem 1.2rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: 0.3s;
+            width: fit-content;
+            cursor: pointer;
+        }
+        .btn:hover { background: var(--cyan-main); color: var(--bg-dark); box-shadow: 0 0 15px var(--cyan-main); }
+        .btn-small { padding: 0.4rem 0.8rem; font-size: 0.75rem; margin-top: auto; }
+
+        footer { text-align: center; padding: 4rem; border-top: 1px solid #1e293b; color: var(--text-dim); }
+    </style>
+<style>
+:root{
+--bg-dark:#0a0f14;
+--card-dark:#121a21;
+--cyan-main:#00f2ff;
+--cyan-glow:rgba(0,242,255,.3);
+--text-white:#e2e8f0;
+--text-dim:#94a3b8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:var(--bg-dark);
+color:var(--text-white);
+font-family:'Space Grotesk',sans-serif;
+scroll-behavior:smooth;
+line-height:1.6
+}
+nav{
+position:fixed;top:0;width:100%;
+background:rgba(10,15,20,.9);
+backdrop-filter:blur(12px);
+padding:1.2rem 10%;
+display:flex;justify-content:space-between;align-items:center;
+border-bottom:1px solid var(--cyan-glow);
+z-index:1000
+}
+.logo{font-size:1.5rem;font-weight:700;color:var(--cyan-main);letter-spacing:2px}
+.nav-links a{
+color:var(--text-white);
+text-decoration:none;
+margin-left:2rem;
+font-size:.9rem;
+transition:.3s
+}
+.nav-links a:hover{color:var(--cyan-main);text-shadow:0 0 10px var(--cyan-main)}
+
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:0 10%;
+background:radial-gradient(circle,#0c2533 0%,#0a0f14 100%)
+}
+.hero h1{
+font-family:'Orbitron',sans-serif;
+font-size:clamp(2.8rem,8vw,4.8rem);
+color:var(--cyan-main);
+letter-spacing:5px;
+text-shadow:0 0 20px var(--cyan-glow)
+}
+.hero h2{
+font-size:1.1rem;
+color:var(--text-dim);
+margin:1.5rem 0 2rem;
+letter-spacing:4px;
+text-transform:uppercase
+}
+
+section{padding:80px 10%}
+.section-title{
+font-size:2.2rem;
+margin-bottom:2.5rem;
+color:var(--cyan-main);
+border-bottom:2px solid var(--cyan-main);
+display:inline-block
+}
+
+/* ===== ABOUT SECTION (NEW LAYOUT) ===== */
+.about-section{background:transparent}
+.about-container{
+display:grid;
+grid-template-columns:1fr 1.3fr;
+gap:60px
+}
+.about-left{
+background:var(--card-dark);
+padding:40px;
+border-radius:20px;
+border:1px solid #1e293b
+}
+.about-left .logo{
+font-size:42px;
+margin-bottom:20px
+}
+.info{list-style:none;margin-bottom:30px}
+.info li{margin-bottom:10px;color:var(--text-dim)}
+.skill{margin-bottom:18px}
+.skill span{display:block;margin-bottom:6px;font-size:14px}
+.bar{
+background:#222;
+height:10px;
+border-radius:10px;
+overflow:hidden
+}
+.bar div{
+height:100%;
+background:var(--cyan-main)
+}
+.about-right h2{
+font-size:48px;
+margin-bottom:20px
+}
+.about-right p{
+color:var(--text-dim);
+line-height:1.7;
+margin-bottom:30px
+}
+.profile{list-style:none}
+.profile li{margin-bottom:10px;color:var(--text-dim)}
+.profile strong{color:var(--text-white)}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+gap:2rem
+}
+.card{
+background:var(--card-dark);
+border:1px solid #1e293b;
+padding:2rem;
+border-radius:15px;
+transition:.4s;
+display:flex;
+flex-direction:column
+}
+.card:hover{
+border-color:var(--cyan-main);
+transform:translateY(-10px);
+box-shadow:0 10px 30px rgba(0,242,255,.1)
+}
+.card h3,.card h4{color:var(--cyan-main)}
+.card p{color:var(--text-dim);font-size:.95rem;margin-bottom:1.5rem}
+.tech-stack{font-size:.75rem;color:var(--cyan-main);font-weight:600;margin-bottom:1rem;text-transform:uppercase}
+.exp-list{margin-left:20px;color:var(--text-dim);font-size:.95rem}
+.exp-list li{margin-bottom:8px}
+
+.btn{
+display:inline-flex;
+align-items:center;
+gap:10px;
+background:transparent;
+color:var(--cyan-main);
+border:1px solid var(--cyan-main);
+padding:.6rem 1.2rem;
+border-radius:5px;
+text-decoration:none;
+font-weight:600;
+transition:.3s;
+width:fit-content
+}
+.btn:hover{
+background:var(--cyan-main);
+color:var(--bg-dark);
+box-shadow:0 0 15px var(--cyan-main)
+}
+.btn-small{padding:.4rem .8rem;font-size:.75rem;margin-top:auto}
+
+footer{
+text-align:center;
+padding:4rem;
+border-top:1px solid #1e293b;
+color:var(--text-dim)
+}
+
+/* ===== EDUCATION SECTION ===== */
+
+/* ===== EDUCATION SMALL BOX GRID ===== */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+}
+
+/* Small compact cards */
+.education-card {
+    max-width: 360px;
+    background: linear-gradient(145deg, #050d18, #020814);
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    padding: 28px;
+    border-radius: 18px;
+    transition: 0.4s ease;
+}
+
+/* Hover glow */
+.education-card:hover {
+    transform: translateY(-8px);
+    border-color: #00f2ff;
+    box-shadow: 0 0 22px rgba(0, 242, 255, 0.35);
+}
+
+/* Text styles */
+.edu-year {
+    color: #00f2ff;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.education-card h3 {
+    color: #e5ffff;
+    font-size: 1.3rem;
+    margin: 10px 0;
+}
+
+.edu-inst {
+    font-size: 0.7rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #7dd3fc;
+    margin-bottom: 16px;
+}
+
+.edu-grade {
+    color: #94faff;
+    font-size: 0.9rem;
+}
+
+/* ===== CONTACT SECTION ===== */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    margin-top: 40px;
+}
+
+.contact-card {
+    background: linear-gradient(145deg, #050d18, #020814);
+    border: 1px solid rgba(0, 255, 255, 0.25);
+    padding: 28px 20px;
+    border-radius: 18px;
+    text-align: center;
+    transition: 0.4s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-8px);
+    border-color: var(--cyan-main);
+    box-shadow: 0 0 22px rgba(0, 242, 255, 0.35);
+}
+
+.contact-card i {
+    font-size: 1.8rem;
+    color: var(--cyan-main);
+    margin-bottom: 12px;
+}
+
+.contact-card h4 {
+    margin-bottom: 8px;
+    color: var(--text-white);
+}
+
+.contact-card p,
+.contact-card a {
+    font-size: 0.9rem;
+    color: #94faff;
+    text-decoration: none;
+    word-break: break-word;
+}
+
+.contact-card a:hover {
+    text-decoration: underline;
+}
+
+</style>
+
+</head>
+<body>
+
+    <nav>
+        <div class="logo">Lavanya.P</div>
+        <div class="nav-links">
+            <a href="#about">About</a>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Work</a>
+            <a href="#certs">Certs</a>
+            <a href="#education">Education</a>
+            <a href="#contact">Contact</a>
+            <!-- underline -->
+        <span class="nav-indicator"></span>
+
+        </div>
+    </nav>
+<style>
+:root{
+--bg-dark:#0a0f14;
+--card-dark:#121a21;
+--cyan-main:#00f2ff;
+--cyan-glow:rgba(0,242,255,.3);
+--text-white:#e2e8f0;
+--text-dim:#94a3b8;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+background:var(--bg-dark);
+color:var(--text-white);
+font-family:'Space Grotesk',sans-serif;
+scroll-behavior:smooth;
+line-height:1.6
+}
+
+/* ================= HERO ================= */
+
+.hero{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:0 10%;
+background:radial-gradient(circle at left,#0c2533 0%,#0a0f14 70%)
+}
+.hero-content{
+display:grid;
+grid-template-columns:1.2fr 1fr;
+gap:60px;
+width:100%;
+align-items:center
+}
+.hero-text{text-align:left}
+.hero-text h3{
+color:var(--text-dim);
+margin-bottom:10px
+}
+.hero-text h1{
+font-family:'Orbitron',sans-serif;
+font-size:clamp(2.8rem,5vw,4.5rem);
+color:var(--cyan-main);
+letter-spacing:5px;
+text-shadow:0 0 25px var(--cyan-glow)
+}
+.role-line{
+font-size:1.1rem;
+letter-spacing:4px;
+color:var(--text-white);
+margin:1.5rem 0 2rem;
+text-transform:uppercase
+}
+#role-text{
+color:var(--cyan-main);
+font-weight:600
+}
+.hero-text p{
+max-width:520px;
+color:var(--text-dim);
+margin-bottom:30px
+}
+.hero-buttons{
+display:flex;
+gap:15px;
+margin-bottom:30px
+}
+.btn{
+border:1px solid var(--cyan-main);
+padding:.6rem 1.2rem;
+border-radius:5px;
+color:var(--cyan-main);
+text-decoration:none;
+font-weight:600;
+transition:.3s
+}
+.btn:hover{
+background:var(--cyan-main);
+color:var(--bg-dark);
+box-shadow:0 0 15px var(--cyan-main)
+}
+.btn-outline{background:transparent}
+.hero-socials{
+display:flex;
+gap:18px
+}
+.hero-socials a{
+width:42px;
+height:42px;
+border-radius:50%;
+border:1px solid var(--cyan-main);
+display:flex;
+align-items:center;
+justify-content:center;
+color:var(--cyan-main);
+transition:.3s
+}
+.hero-socials a:hover{
+background:var(--cyan-main);
+color:var(--bg-dark)
+}
+.hero-circle{
+display:flex;
+justify-content:center;
+align-items:center
+}
+.circle-glow{
+width:300px;
+height:300px;
+border-radius:50%;
+border:2px solid rgba(0,242,255,.6);
+background:radial-gradient(circle,rgba(0,242,255,.35),rgba(0,242,255,.08),transparent);
+box-shadow:0 0 60px rgba(0,242,255,.6),inset 0 0 40px rgba(0,242,255,.4)
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+.hero-content{grid-template-columns:1fr;text-align:center}
+.hero-buttons,.hero-socials{justify-content:center}
+.hero-circle{margin-top:40px}
+}
+
+/* RIGHT IMAGE */
+.hero-image{
+display:flex;
+justify-content:center;
+}
+
+.image-frame{
+width:340px;
+height:340px;
+border-radius:50%;
+padding:10px;
+background:radial-gradient(circle,var(--cyan-glow),transparent);
+box-shadow:0 0 80px var(--cyan-glow);
+}
+
+.image-frame img{
+width:100%;
+height:100%;
+object-fit:cover;
+border-radius:50%;
+border:3px solid rgba(0,242,255,.6);
+}
+/* RESPONSIVE */
+@media(max-width:900px){
+.hero-container{
+grid-template-columns:1fr;
+text-align:center;
+}
+.hero-socials{
+justify-content:center;
+}
+.hero-image{
+margin-top:40px;
+}
+
+</style>
+    <header class="hero">
+<div class="hero-content">
+
+<div class="hero-text">
+<h3>Hello, It's Me</h3>
+<h1>LAVANYA PAMISETTY</h1>
+
+<h2 class="role-line">
+      I'M A <span id="role-text"></span>
+    </h2>
+<p>
+I am a Computer Science graduate passionate about building scalable applications,
+solving complex problems, and working with modern technologies like Salesforce,
+Full Stack Development, and Machine Learning.
+</p>
+<div class="hero-socials">
+<a href="https://github.com/Lavanya549/" target="_blank"><i class="fab fa-github"></i></a>
+<a href="https://www.linkedin.com/in/lavanya-p-b4a106270/" target="_blank"><i class="fab fa-linkedin"></i></a>
+<a href="https://leetcode.com/u/p_lavanya5293/" target="_blank"><i class="fas fa-code"></i></a>
+<a href="https://smartinterviews.in/profile/lavanya_9550" target="_blank"><i class="fas fa-user-graduate"></i></a>
+</div>
+</div>
+
+ <!-- RIGHT IMAGE -->
+    <div class="hero-image">
+      <div class="image-frame">
+        <!-- 🔴 Replace src with your generated illustration -->
+        <img src="photo.png" alt="Developer Illustration">
+      </div>
+    </div>
+
+</div>
+</header>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+  const roles = [
+    "SOFTWARE ENGINEER",
+    "SALESFORCE DEVELOPER",
+    "TECHNICAL INSTRUCTOR",
+    "FULL STACK ENTHUSIAST"
+  ];
+
+  let roleIndex = 0;
+  let charIndex = 0;
+  let isDeleting = false;
+
+  const typingSpeed = 90;     // smoother typing
+const deletingSpeed = 100;  // smooth delete
+const pauseTime = 500;    // little pause after full word
+
+
+  const roleText = document.getElementById("role-text");
+
+  function typeEffect() {
+    const current = roles[roleIndex];
+
+    if (!isDeleting) {
+      roleText.textContent = current.substring(0, charIndex + 1);
+      charIndex++;
+
+      if (charIndex === current.length) {
+        setTimeout(() => isDeleting = true, pauseTime);
+      }
+    } else {
+      roleText.textContent = current.substring(0, charIndex - 1);
+      charIndex--;
+
+      if (charIndex === 0) {
+        isDeleting = false;
+        roleIndex = (roleIndex + 1) % roles.length;
+      }
+    }
+
+    setTimeout(typeEffect, isDeleting ? deletingSpeed : typingSpeed);
+  }
+
+  typeEffect();
+});
+</script>
+
+
+    <!-- ===== ABOUT ME (REPLACED SELF INTRODUCTION) ===== -->
+<section id="about" class="about-section">
+<div class="about-container">
+
+<div class="about-left">
+<div class="logo">LP</div>
+<ul class="info">
+<li><strong>Name:</strong> Lavanya Pamisetty</li>
+<li><strong>Role:</strong> Software Developer</li>
+<li><strong>Experience:</strong> Fresher</li>
+<li><strong>Address:</strong> Dharmavaram, Anantapur, India</li>
+</ul>
+
+<h3>Skills</h3>
+
+<div class="skill"><span>Java 60%</span><div class="bar"><div style="width:60%"></div></div></div>
+<div class="skill"><span>Python 85%</span><div class="bar"><div style="width:85%"></div></div></div>
+<div class="skill"><span>C 75%</span><div class="bar"><div style="width:75%"></div></div></div>
+<div class="skill"><span>SQL 75%</span><div class="bar"><div style="width:75%"></div></div></div>
+<div class="skill"><span>DSA 60%</span><div class="bar"><div style="width:60%"></div></div></div>
+<div class="skill"><span>HTML & CSS 70%</span><div class="bar"><div style="width:70%"></div></div></div>
+</div>
+
+<div class="about-right">
+<h2>About Me</h2>
+<p>
+Lavanya Pamisetty is a Computer Science and Engineering graduate with a strong foundation
+in software development, cloud platforms, and problem-solving. She is passionate about
+building scalable applications and exploring modern technologies such as Salesforce,
+Machine Learning, and Full Stack Development. With hands-on experience through internships
+and academic projects, she has worked on real-world solutions including intrusion detection
+systems and web applications.
+</p>
+
+<ul class="profile">
+<li><strong>Profile:</strong> Software Development</li>
+<li><strong>Education:</strong> Bachelor of Engineering</li>
+<li><strong>Stream:</strong> Computer Science and Engineering</li>
+<li><strong>Language:</strong> English, Telugu & Hindi</li>
+<li><strong>Tools:</strong> VS Code, Git, GitHub, IntelliJ</li>
+<li><strong>Salesforce:</strong> Lightning Components, Apex, SOQL, Triggers</li>
+<li><strong>Frameworks:</strong> Flask, Django, Streamlit</li>
+<li><strong>Other Skills:</strong> Debugging, Analysis, Excel</li>
+<li><strong>Interest:</strong> Problem Solving, Teaching</li>
+</ul>
+</div>
+
+</div>
+</section>
+
+    <section id="experience">
+        <h2 class="section-title">Work Experience</h2>
+        <div class="grid">
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; color:var(--cyan-main); margin-bottom:10px;">
+                    <h4>Technical Instructor</h4>
+                    <span style="font-size:0.8rem;">2025</span>
+                </div>
+                <p style="color:var(--text-white); margin-bottom:10px;">SRIT (Autonomous)</p>
+                <ul class="exp-list">
+                    <li>Conducted technical sessions on Java, Python, and SQL for undergraduate cohorts.</li>
+                    <li>Designed rigorous mock interview modules focusing on algorithmic optimization.</li>
+                </ul>
+                <a href="https://drive.google.com/file/d/1MbloVsDb_FrHIy931sQEPFRetv69odD8/view?usp=drive_link" class="btn btn-small" style="margin-top:15px;">Service Certificate</a>
+            </div>
+
+            <div class="card">
+                <div style="display:flex; justify-content:space-between; color:var(--cyan-main); margin-bottom:10px;">
+                    <h4>DSA Mentor</h4>
+                    <span style="font-size:0.8rem;">2024 - 2025</span>
+                </div>
+                <p style="color:var(--text-white); margin-bottom:10px;">Smart Interviews</p>
+                <ul class="exp-list">
+                    <li>Guided students through advanced concepts like Dynamic Programming and Graph Theory.</li>
+                    <li>Mentored participants in achieving competitive programming milestones.</li>
+                </ul>
+                <a href="https://smartinterviews.in/certificate/0622abc9" class="btn btn-small" style="margin-top:15px;">Mentor Certificate</a>
+            </div>
+        </div>
+    </section>
+<section id="projects">
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="grid">
+        <div class="card">
+            <h3>Hybrid Intrusion Detection</h3>
+            <div class="tech-stack">Python | XGBoost | DL</div>
+            <p>Designed a high-security system for WSNs in Industry 4.0, achieving 99.73% accuracy in threat detection.</p>
+            <a href="https://github.com/Lavanya549/intrusion-detection-system1" class="btn btn-small">View GitHub</a>
+        </div>
+
+        <div class="card">
+            <h3>Laptop Price Predictor</h3>
+            <div class="tech-stack">ML | Scikit-Learn | Pandas</div>
+            <p>End-to-end ML pipeline predicting laptop market value based on hardware configurations.</p>
+            <a href="https://github.com/Lavanya549/laptop-price-predictor" class="btn btn-small">View GitHub</a>
+        </div>
+
+        <div class="card">
+            <h3>MERN Book Store</h3>
+            <div class="tech-stack">MongoDB | Express | React | Node</div>
+            <p>Full-stack CRUD application for centralized inventory management with real-time persistence.</p>
+            <a href="https://github.com/Lavanya549/bookstore" class="btn btn-small">View GitHub</a>
+        </div>
+
+        <div class="card">
+            <h3>Book Recommendation</h3>
+            <div class="tech-stack">Python | Cosine Similarity | NLP</div>
+            <p>Intelligent discovery engine providing personalized suggestions using Collaborative Filtering.</p>
+            <a href="https://github.com/Lavanya549/Book-Recommendation-System-Using-ML-" class="btn btn-small">View GitHub</a>
+        </div>
+
+        <div class="card">
+            <h3>Salesforce Retail Management</h3>
+            <div class="tech-stack">Apex | Lightning | SOQL</div>
+            <p>Cloud-based architecture for retail operations featuring custom objects and automated workflows.</p>
+            <a href="https://github.com/Lavanya549/salesforce-cosmetic-store-management" class="btn btn-small">View GitHub</a>
+        </div>
+    </div>
+</section>
+    <section id="certs">
+    <h2 class="section-title">Certifications</h2>
+    <div class="grid" style="grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));">
+        
+        <div class="card" style="text-align:center;">
+            <i class="fas fa-certificate" style="font-size:2rem; color:var(--cyan-main); margin-bottom:15px;"></i>
+            <h4>ServiceNow CSA</h4>
+            <a href="https://drive.google.com/file/d/1q_X1ED_5qWu4sUgWK3wTUzuVZz_EETeM/view" class="btn btn-small" style="margin: 10px auto 0;">Verify</a>
+        </div>
+
+        <div class="card" style="text-align:center;">
+            <i class="fab fa-salesforce" style="font-size:2rem; color:var(--cyan-main); margin-bottom:15px;"></i>
+            <h4>Salesforce Admin</h4>
+            <a href="https://skillwallet.smartinternz.com/internships/salesforce_certificates/ce016f59ecc2366a43e1c96a4774d167" class="btn btn-small" style="margin: 10px auto 0;">Verify</a>
+        </div>
+
+        <div class="card" style="text-align:center;">
+            <i class="fas fa-code" style="font-size:2rem; color:var(--cyan-main); margin-bottom:15px;"></i>
+            <h4>DSA Specialist</h4>
+            <a href="https://smartinterviews.in/certificate/9916cf42" class="btn btn-small" style="margin: 10px auto 0;">Verify</a>
+        </div>
+
+        <div class="card" style="text-align:center;">
+            <i class="fab fa-python" style="font-size:2rem; color:var(--cyan-main); margin-bottom:15px;"></i>
+            <h4>Python Full Stack</h4>
+            <a href="https://drive.google.com/file/d/13ClHzJaymp0oZLmOoOmpqccLcVVCIuVP/view?usp=drive_link" class="btn btn-small" style="margin: 10px auto 0;">Verify</a>
+        </div>
+
+        <div class="card" style="text-align:center;">
+            <i class="fab fa-google" style="font-size:2rem; color:var(--cyan-main); margin-bottom:15px;"></i>
+            <h4>Google Cloud Computing Foundations</h4>
+            <a href="https://drive.google.com/file/d/1TspB6WkVzYmJVTB1h-I82OslIxObhuwZ/view?usp=sharing" class="btn btn-small" style="margin: 10px auto 0;">Verify</a>
+        </div>
+
+    </div>
+</section>
+<section id="education">
+    <h2 class="section-title">Education</h2>
+
+    <div class="education-grid">
+
+        <div class="education-card">
+            <span class="edu-year">2021 – 2025</span>
+            <h3>Bachelor of Technology</h3>
+            <p class="edu-inst">Srinivasa Ramanujan Institute of Technology</p>
+            <p class="edu-grade">CGPA: 9.36</p>
+        </div>
+
+        <div class="education-card">
+            <span class="edu-year">2019 – 2021</span>
+            <h3>Intermediate (MPC)</h3>
+            <p class="edu-inst">Seetharamayya Junior College</p>
+            <p class="edu-grade">Marks: 974 / 1000</p>
+        </div>
+
+        <div class="education-card">
+            <span class="edu-year">2018 – 2019</span>
+            <h3>SSC (10th Class)</h3>
+            <p class="edu-inst">Jeevan Jyothi E.M. High School</p>
+            <p class="edu-grade">GPA: 10.0</p>
+        </div>
+
+    </div>
+</section>
+<section id="contact">
+    <h2 class="section-title">Contact</h2>
+
+    <div class="contact-grid">
+
+        <div class="contact-card">
+    <i class="fas fa-envelope"></i>
+    <h4>Email</h4>
+    <a href="mailto:psailavanya5293@gmail.com">
+        psailavanya5293@gmail.com
+    </a>
+</div>
+
+
+        <div class="contact-card">
+            <i class="fas fa-phone-alt"></i>
+            <h4>Phone</h4>
+            <p>+91 95507 49329</p>
+        </div>
+
+        <div class="contact-card">
+            <i class="fas fa-map-marker-alt"></i>
+            <h4>Location</h4>
+            <p>Dharmavaram, Andhra Pradesh</p>
+        </div>
+
+        <div class="contact-card">
+            <i class="fas fa-file-download"></i>
+            <h4>Download CV</h4>
+            <a href="https://drive.google.com/file/d/1AoW9QfbNzEr4T0Z5MFlr3PBW1wE-5Xk3/view?usp=sharing" 
+               target="_blank">
+               Click to Download
+            </a>
+        </div>
+
+    </div>
+</section>
+
+    <footer>
+        <p>LAVANYA PAMISETTY</p>
+        <p style="font-size: 0.8rem; margin-top: 10px;">Dharmavaram, Andhra Pradesh, India</p>
+    </footer>
+
+</body>
+</html>
